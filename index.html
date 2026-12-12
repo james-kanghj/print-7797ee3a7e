@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>비공개 인쇄 자료</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e6ecee,#0c171b);--ink:light-dark(#13283a,#e4ecef);--mute:light-dark(#4a5c66,#a3b4ba);--panel:light-dark(#ffffff,#14252b);--line:light-dark(#cfd9dd,#28393f);--band:#0d4c52;--acc:#b3262e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+[hidden]{display:none!important}
+#lock{min-height:100vh;display:grid;place-items:center;background:var(--band);padding:20px}
+#lock form{background:#fff;color:#13283a;border-radius:12px;padding:32px 28px;width:min(100%,380px);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#lock h1{font-size:26px;margin:0 0 6px;line-height:1.2}
+#lock p{margin:0 0 18px;color:#4a5c66;font-size:15px}
+#lock label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+#lock input{width:100%;font:inherit;font-size:18px;min-height:48px;padding:0 14px;border:1px solid #b9c8cd;border-radius:8px;background:#fff;color:#13283a}
+#lock button{width:100%;margin-top:12px;font:inherit;font-size:17px;font-weight:700;min-height:48px;border:0;border-radius:8px;background:var(--band);color:#fff;cursor:pointer}
+#lock button:disabled{opacity:.6;cursor:wait}
+#err{margin:12px 0 0;min-height:1.5em;color:var(--acc);font-size:14px}
+.top{background:var(--band);color:#fff}
+.top .in{max-width:1240px;margin:0 auto;padding:36px 20px 32px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+h1.t{font-size:clamp(32px,5vw,46px);line-height:1.08;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+.sub{margin:0;color:#cfe5e6;font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:15px;color:#e8f3f3}
+.facts b{font-size:22px;margin-right:4px}
+.how{background:#fff;color:#13283a;border-radius:10px;padding:18px 20px}
+.how h2{font-size:17px;margin:0 0 8px}
+.how ol{margin:0;padding-left:20px;font-size:15px}
+.how li{margin:3px 0}
+.how kbd{font:600 13px/1 "Noto Sans KR",sans-serif;background:#eef3f4;border:1px solid #c9d6da;border-radius:4px;padding:2px 6px}
+.how .warn{margin:10px 0 0;font-size:14px;color:var(--acc)}
+.bar{background:var(--panel);border-bottom:1px solid var(--line);z-index:5}
+@media(min-width:900px){.bar{position:sticky;top:0}}
+.bar .in{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select,.btn{font:inherit;font-size:16px;min-height:44px;border-radius:8px}
+select{flex:1 1 320px;max-width:560px;padding:0 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--band);background:var(--band);color:#fff;text-decoration:none;cursor:pointer;font-weight:500}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn[aria-disabled=true]{opacity:.55;cursor:wait}
+.btn:focus-visible,select:focus-visible,.sheet a:focus-visible,#lock input:focus-visible,#lock button:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+#st{margin-left:auto;font-size:14px;color:var(--mute)}
+#st.ok{color:light-dark(#0d6b4f,#6fd3ad);font-weight:500}
+#st.bad{color:var(--acc);font-weight:500}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 60px}
+.lab{max-width:820px;margin:0 auto 6px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:12px}
+.sheet{position:relative;width:min(100%,820px);aspect-ratio:210/297;margin:0 auto 28px;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.sheet img{display:block;width:100%;height:100%}
+.sheet a{position:absolute;border-radius:3px}
+.sheet a:hover{background:rgba(224,161,0,.18);outline:2px solid rgba(224,161,0,.7)}
+@media(max-width:760px){.top .in{grid-template-columns:minmax(0,1fr);padding:28px 16px 24px}#st{margin-left:0;width:100%}}
+@page{size:A4;margin:0}
+@media print{
+  :root{color-scheme:light}
+  html,body{background:#fff;margin:0}
+  #lock,.top,.bar,.lab{display:none!important}
+  main{max-width:none;margin:0;padding:0}
+  .sheet{width:210mm;height:297mm;aspect-ratio:auto;margin:0;box-shadow:none;break-after:page;page-break-after:always;break-inside:avoid}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+  .sheet a:hover{background:none;outline:0}
+}
+</style>
+</head>
+<body>
+<div id="lock">
+  <form id="f">
+    <h1>비공개 인쇄 자료</h1>
+    <p>비밀번호를 입력하면 열립니다.</p>
+    <label for="pw">비밀번호</label>
+    <input id="pw" type="password" autocomplete="off" required autofocus>
+    <button id="go" type="submit">열기</button>
+    <p id="err" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+<header class="top"><div class="in">
+  <div>
+    <h1 class="t" id="ttl"></h1>
+    <p class="sub" id="sub"></p>
+    <ul class="facts">
+      <li><b id="cnt"></b>쪽</li>
+      <li><b>A4</b>세로</li>
+      <li><b>1쪽</b>= 종이 1장</li>
+    </ul>
+  </div>
+  <section class="how" aria-label="인쇄 방법">
+    <h2>인쇄하는 법</h2>
+    <ol>
+      <li>오른쪽 아래 상태가 <b>인쇄 준비 완료</b>가 될 때까지 기다립니다.</li>
+      <li>아래 <b>인쇄하기</b> 버튼이나 <kbd>Ctrl</kbd>+<kbd>P</kbd> (Mac은 <kbd>⌘</kbd>+<kbd>P</kbd>)를 누릅니다.</li>
+      <li>용지 <b>A4</b> · 여백 <b>없음</b> · 배율 <b>100%(기본)</b> · <b>배경 그래픽</b> 켜기.</li>
+      <li>일부만 뽑으려면 페이지 칸에 예) <b>4-12</b>를 적습니다.</li>
+    </ol>
+    <p class="warn">미리보기가 이상하면 <b>원본 PDF 열기</b>로 PDF를 열어 거기서 인쇄하세요.</p>
+  </section>
+</div></header>
+
+<nav class="bar" aria-label="쪽 이동"><div class="in">
+  <select id="jump" aria-label="쪽으로 이동"></select>
+  <button class="btn" id="print" type="button">인쇄하기</button>
+  <a class="btn alt" id="pdf" href="#" target="_blank" aria-disabled="true">원본 PDF 준비 중…</a>
+  <span id="st" role="status"></span>
+</div></nav>
+
+<main id="doc"></main>
+</div>
+
+<script>
+{
+const SALT = "c575bfcad19fd48cd05936f0bd20e469", ITER = 600000;
+const $ = s => document.getElementById(s);
+const hex = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let KEY = null;
+
+const derive = async pw => {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({name: "PBKDF2", salt: hex(SALT), iterations: ITER, hash: "SHA-256"},
+    base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+};
+const fetchBuf = async path => {
+  const r = await fetch(path);
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return new Uint8Array(await r.arrayBuffer());
+};
+const dec = async (b, k = KEY) => new Uint8Array(await crypto.subtle.decrypt({name: "AES-GCM", iv: b.subarray(0, 12)}, k, b.subarray(12)));
+const blobUrl = async (path, type) => URL.createObjectURL(new Blob([await dec(await fetchBuf(path))], {type}));
+
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = $("err"), go = $("go");
+  if (!window.crypto || !crypto.subtle) { err.textContent = "이 브라우저에서는 열 수 없습니다. 최신 Chrome이나 Edge를 쓰세요."; return; }
+  go.disabled = true; err.textContent = "확인 중…";
+  try {
+    const k = await derive($("pw").value);
+    const m = JSON.parse(new TextDecoder().decode(await dec(await fetchBuf("manifest.bin"), k)));
+    KEY = k;
+    $("pw").value = "";
+    start(m);
+  } catch (x) {
+    err.textContent = x && x.name === "OperationError" ? "비밀번호가 맞지 않습니다." : "열 수 없습니다. 인터넷 연결을 확인하세요.";
+    go.disabled = false;
+    $("pw").select();
+  }
+});
+
+function start(M) {
+  const PAGES = M.pages, n = PAGES.length;
+  const id = i => "p" + String(i + 1).padStart(2, "0");
+  document.title = M.title + " · 인쇄용";
+  $("ttl").textContent = M.title;
+  $("sub").textContent = M.sub;
+  $("cnt").textContent = n;
+  $("lock").hidden = true;
+  $("app").hidden = false;
+
+  $("doc").innerHTML = PAGES.map((p, i) => `
+    <div class="lab"><span>${i + 1} / ${n}</span><span>${esc(p.t)}</span></div>
+    <section class="sheet" id="${id(i)}" aria-label="${i + 1}쪽 ${esc(p.t)}">
+      <img alt="${i + 1}쪽: ${esc(p.t)}" width="1654" height="2339">
+      ${p.l.map(l => `<a href="${esc(l[4])}" style="left:${l[0]}%;top:${l[1]}%;width:${l[2]}%;height:${l[3]}%" aria-label="${esc(l[4].startsWith('#') ? Number(l[4].slice(2)) + '쪽으로 이동' : '외부 링크')}"${l[4].startsWith('#') ? '' : ' target="_blank" rel="noopener"'}></a>`).join("")}
+    </section>`).join("");
+
+  const jump = $("jump");
+  jump.innerHTML = PAGES.map((p, i) =>
+    `<option value="${id(i)}">${i + 1}쪽 · ${esc(p.t)}${p.b ? " [" + esc(p.b) + "]" : ""}</option>`).join("");
+  jump.addEventListener("change", () => {
+    const el = $(jump.value);
+    if (el) { el.scrollIntoView(); history.replaceState(null, "", "#" + jump.value); }
+  });
+  const show = () => {
+    const m = /^#(p\d{2})$/.exec(location.hash);
+    const el = m && $(m[1]);
+    if (el) { el.scrollIntoView(); jump.value = m[1]; }
+  };
+  addEventListener("hashchange", show);
+  show();
+
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) jump.value = e.target.id;
+  }, {rootMargin: "-40% 0px -55% 0px"});
+  for (const s of document.querySelectorAll(".sheet")) io.observe(s);
+
+  const st = $("st");
+  let done = 0, fail = 0, want = false;
+  const paint = () => {
+    if (done < n) { st.textContent = "쪽 불러오는 중 " + done + "/" + n + (want ? " · 끝나면 인쇄 창이 열립니다" : ""); st.className = ""; }
+    else if (fail) { st.textContent = fail + "쪽을 불러오지 못했습니다. 새로고침하세요."; st.className = "bad"; }
+    else { st.textContent = "인쇄 준비 완료 · " + n + "쪽"; st.className = "ok"; }
+  };
+  const tick = () => {
+    done++; paint();
+    if (done >= n && want && !fail) { want = false; setTimeout(() => print(), 300); }
+  };
+  paint();
+
+  const imgs = [...document.querySelectorAll(".sheet img")];
+  let next = 0;
+  const worker = async () => {
+    while (next < n) {
+      const i = next++;
+      try {
+        const u = await blobUrl(`pages/${id(i)}.bin`, "image/png");
+        await new Promise(res => {
+          imgs[i].addEventListener("load", res, {once: true});
+          imgs[i].addEventListener("error", () => { fail++; res(); }, {once: true});
+          imgs[i].src = u;
+        });
+      } catch (e) { fail++; }
+      tick();
+    }
+  };
+  for (let w = 0; w < 6; w++) worker();
+
+  $("print").addEventListener("click", () => {
+    if (done >= n) print();
+    else { want = true; paint(); }
+  });
+
+  const pdf = $("pdf");
+  pdf.addEventListener("click", e => { if (pdf.getAttribute("aria-disabled") === "true") e.preventDefault(); });
+  blobUrl("original.bin", "application/pdf").then(u => {
+    pdf.href = u;
+    pdf.textContent = "원본 PDF 열기";
+    pdf.setAttribute("aria-disabled", "false");
+  }, () => { pdf.textContent = "원본 PDF를 불러오지 못했습니다"; });
+}
+}
+</script>
+</body>
+</html>
